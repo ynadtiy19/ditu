@@ -1,0 +1,127 @@
+<view class="page">
+
+  <!-- 顶部考勤概览卡 -->
+  <view class="hero">
+    <view class="hero-bg"></view>
+    <view class="hero-top">
+      <view class="hero-date-wrap">
+        <text class="hero-date">{{dateText}}</text>
+        <text class="hero-week">{{weekText}} · {{shiftText}}</text>
+      </view>
+      <view class="hero-bell" bindtap="goNotice">
+        <image class="bell-icon" src="/images/icons/bell.png" />
+        <view wx:if="{{unreadCount > 0}}" class="bell-badge">{{unreadCount}}</view>
+      </view>
+    </view>
+
+    <view class="hero-greeting">{{greeting}}，{{userName}}</view>
+
+    <view class="hero-summary">
+      <view class="sum-item">
+        <text class="sum-val">{{onTime || '--:--'}}</text>
+        <text class="sum-label">上班打卡</text>
+      </view>
+      <view class="sum-divider"></view>
+      <view class="sum-item">
+        <text class="sum-val">{{offTime || '--:--'}}</text>
+        <text class="sum-label">下班打卡</text>
+      </view>
+      <view class="sum-divider"></view>
+      <view class="sum-item">
+        <text class="sum-val">{{todayStatusText}}</text>
+        <text class="sum-label">今日状态</text>
+      </view>
+    </view>
+  </view>
+
+  <applink></applink>
+
+  <!-- 打卡主按钮 + 外勤入口 -->
+  <view class="action-row">
+    <view class="clock-btn" bindtap="goClock">
+      <view class="clock-icon-wrap">
+        <image class="clock-icon" src="/images/icons/clock.png" />
+      </view>
+      <view class="clock-main">
+        <text class="clock-title">上下班打卡</text>
+        <text class="clock-sub">{{clockHint}}</text>
+      </view>
+      <image class="clock-arrow" src="/images/icons/arrow-right.png" />
+    </view>
+
+    <view class="field-btn" bindtap="goField">
+      <image class="field-icon" src="/images/icons/location.png" />
+      <text class="field-text">外勤签到</text>
+    </view>
+  </view>
+
+  <!-- 快捷功能宫格 -->
+  <view class="card grid-card">
+    <view class="section-title">快捷办理</view>
+    <view class="grid">
+      <view class="grid-item" wx:for="{{grid}}" wx:key="type" data-type="{{item.type}}" bindtap="goApply">
+        <view class="grid-icon {{item.cls}}">
+          <image src="{{item.icon}}" />
+        </view>
+        <text class="grid-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 今日记录 -->
+  <view class="card">
+    <view class="section-head">
+      <text class="section-title">今日记录</text>
+      <view class="more" bindtap="goRecords">
+        <text>考勤记录</text>
+        <image src="/images/icons/arrow-right.png" />
+      </view>
+    </view>
+
+    <view wx:if="{{todayLogs.length}}" class="log-list">
+      <view class="log-item" wx:for="{{todayLogs}}" wx:key="id">
+        <view class="log-dot {{item.dotClass}}"></view>
+        <view class="log-body">
+          <text class="log-title">{{item.label}}</text>
+          <text class="log-loc">{{item.location}}</text>
+        </view>
+        <text class="log-time">{{item.time}}</text>
+      </view>
+    </view>
+    <view wx:else class="empty-state">
+      <image class="empty-img" src="https://ministatic.aiaud.cn/miniapp_assets/xiaodxietong-333/sprite-09.png" mode="aspectFit" />
+      <text class="empty-tip">今日还没有打卡记录</text>
+    </view>
+  </view>
+
+  <!-- 审批提醒 -->
+  <view class="card alert-card" bindtap="goApproval">
+    <view class="alert-left">
+      <view class="alert-icon ai-blue">
+        <image src="/images/icons/check-circle.png" />
+      </view>
+      <view class="alert-text">
+        <text class="alert-title">审批提醒</text>
+        <text class="alert-sub">{{pendingCount}} 条待我处理</text>
+      </view>
+    </view>
+    <image class="alert-arrow" src="/images/icons/arrow-right.png" />
+  </view>
+
+  <!-- 异常提示 -->
+  <view wx:if="{{abnormalCount > 0}}" class="card alert-card" bindtap="goRecords">
+    <view class="alert-left">
+      <view class="alert-icon ai-warn">
+        <image src="/images/icons/warning.png" />
+      </view>
+      <view class="alert-text">
+        <text class="alert-title">异常提示</text>
+        <text class="alert-sub">本月 {{abnormalCount}} 条考勤异常待处理</text>
+      </view>
+    </view>
+    <image class="alert-arrow" src="/images/icons/arrow-right.png" />
+  </view>
+
+  <wxshot-ad type="banner"></wxshot-ad>
+
+</view>

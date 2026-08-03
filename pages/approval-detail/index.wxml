@@ -1,0 +1,111 @@
+<view class="page">
+
+  <block wx:if="{{detail}}">
+    <!-- 顶部类型与状态 -->
+    <view class="header">
+      <view class="header-top">
+        <view class="type-box">
+          <image class="type-icon" src="{{detail.typeIcon}}"></image>
+          <view class="type-info">
+            <text class="type-name">{{detail.typeName}}</text>
+            <text class="type-no">单号 #{{detail.id}}</text>
+          </view>
+        </view>
+        <view class="tag {{detail.statusCls}} status-tag">{{detail.statusName}}</view>
+      </view>
+      <text class="header-title">{{detail.title}}</text>
+    </view>
+
+    <!-- 申请内容 -->
+    <view class="card section">
+      <view class="section-title">
+        <view class="bar"></view>
+        <text>申请内容</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">申请人</text>
+        <text class="info-value">{{detail.applicant}}{{detail.dept ? ' · ' + detail.dept : ''}}</text>
+      </view>
+      <view wx:if="{{detail.rangeText}}" class="info-row">
+        <text class="info-label">时间区间</text>
+        <text class="info-value">{{detail.rangeText}}</text>
+      </view>
+      <view wx:if="{{detail.durationText}}" class="info-row">
+        <text class="info-label">时长</text>
+        <text class="info-value">{{detail.durationText}}</text>
+      </view>
+      <view wx:for="{{extraRows}}" wx:key="label" class="info-row">
+        <text class="info-label">{{item.label}}</text>
+        <text class="info-value">{{item.value}}</text>
+      </view>
+      <view class="info-row">
+        <text class="info-label">提交时间</text>
+        <text class="info-value">{{detail.createdText}}</text>
+      </view>
+    </view>
+
+    <!-- 事由 -->
+    <view wx:if="{{detail.reason}}" class="card section">
+      <view class="section-title">
+        <view class="bar"></view>
+        <text>事由说明</text>
+      </view>
+      <text class="reason-text">{{detail.reason}}</text>
+    </view>
+
+    <!-- 附件 -->
+    <view wx:if="{{detail.attachment}}" class="card section">
+      <view class="section-title">
+        <view class="bar"></view>
+        <text>附件材料</text>
+      </view>
+      <image class="attach-img" src="{{detail.attachment}}" mode="aspectFill" bindtap="previewImage"></image>
+    </view>
+
+    <!-- 审批流节点 -->
+    <view class="card section">
+      <view class="section-title">
+        <view class="bar"></view>
+        <text>审批流程</text>
+      </view>
+      <view class="flow">
+        <block wx:for="{{flow}}" wx:key="role">
+          <view class="flow-node">
+            <view class="flow-dot {{item.done ? 'flow-dot--done' : ''}}">
+              <image wx:if="{{item.done}}" src="/images/icons/check.png"></image>
+            </view>
+            <view class="flow-info">
+              <text class="flow-name">{{item.name}}</text>
+              <text class="flow-role">{{item.role}}</text>
+            </view>
+            <view class="tag {{item.tagCls}}">{{item.tagName}}</view>
+          </view>
+          <view wx:if="{{index < flow.length - 1}}" class="flow-line"></view>
+        </block>
+      </view>
+      <view wx:if="{{detail.flowNode}}" class="flow-current">
+        <image class="ic" src="/images/icons/document.png"></image>
+        <text>{{detail.flowNode}}</text>
+      </view>
+    </view>
+
+    <view class="footer-space"></view>
+
+    <!-- 底部操作 -->
+    <view wx:if="{{detail.status === 'pending'}}" class="action-bar">
+      <button class="act-btn act-reject {{acting ? 'is-disabled' : ''}}" bindtap="reject">驳回</button>
+      <button class="act-btn act-transfer {{acting ? 'is-disabled' : ''}}" bindtap="transfer">转交</button>
+      <button class="act-btn act-approve {{acting ? 'is-disabled' : ''}}" bindtap="approve">同意</button>
+    </view>
+    <view wx:else class="action-bar action-bar--done">
+      <text class="done-text">该申请{{detail.statusName}}，无需处理</text>
+    </view>
+  </block>
+
+  <!-- 加载失败 / 空 -->
+  <view wx:if="{{loaded && !detail}}" class="empty">
+    <image src="https://ministatic.aiaud.cn/miniapp_assets/xiaodxietong-333/sprite-10.png"></image>
+    <text>未找到该申请记录</text>
+  </view>
+
+</view>

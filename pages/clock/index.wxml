@@ -1,0 +1,78 @@
+<view class="page">
+
+  <!-- 顶部：当前时间 / 定位 / 班次 -->
+  <view class="head">
+    <view class="head-bg"></view>
+    <text class="clock-time">{{nowTime}}</text>
+    <text class="clock-date">{{dateText}} {{weekText}}</text>
+    <view class="shift-row">
+      <image class="shift-icon" src="/images/icons/shift.png" />
+      <text class="shift-text">{{shiftText}}</text>
+    </view>
+    <view class="loc-row {{locStatus}}">
+      <image class="loc-icon" src="/images/icons/location.png" />
+      <text class="loc-text">{{locText}}</text>
+    </view>
+  </view>
+
+  <!-- 中部：超大打卡按钮 -->
+  <view class="punch-wrap">
+    <view class="punch-btn punch-{{btnType}}" bindtap="doClock">
+      <view class="punch-inner">
+        <text class="punch-title">{{btnTitle}}</text>
+        <text class="punch-sub" wx:if="{{btnType !== 'done'}}">{{nowTime}}</text>
+        <text class="punch-sub" wx:else>明天继续加油</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 辅助：拍照 + 备注 -->
+  <view class="card aux-card" wx:if="{{btnType !== 'done'}}">
+    <view class="aux-title">打卡备注（选填）</view>
+    <view class="aux-photo">
+      <view wx:if="{{photoPath}}" class="photo-thumb">
+        <image class="photo-img" src="{{photoPath}}" mode="aspectFill" />
+        <view class="photo-del" bindtap="removePhoto">×</view>
+      </view>
+      <view wx:else class="photo-add" bindtap="choosePhoto">
+        <image class="photo-add-icon" src="/images/icons/camera.png" />
+        <text class="photo-add-text">现场拍照</text>
+      </view>
+    </view>
+    <textarea class="aux-remark" placeholder="补充说明，如外出原因、考勤异常情况等"
+      placeholder-class="ph" value="{{remark}}" bindinput="onRemarkInput" maxlength="100" />
+  </view>
+
+  <!-- 底部：今日记录 -->
+  <view class="card">
+    <view class="section-title">今日打卡记录</view>
+    <view class="rec-row">
+      <view class="rec-col">
+        <text class="rec-label">上班</text>
+        <text class="rec-time">{{onRecord.time || '--:--'}}</text>
+        <text wx:if="{{onRecord}}" class="rec-tag tag-{{onRecord.status}}">{{onRecord.statusText}}</text>
+        <text wx:else class="rec-tag tag-none">未打卡</text>
+      </view>
+      <view class="rec-line"></view>
+      <view class="rec-col">
+        <text class="rec-label">下班</text>
+        <text class="rec-time">{{offRecord.time || '--:--'}}</text>
+        <text wx:if="{{offRecord}}" class="rec-tag tag-{{offRecord.status}}">{{offRecord.statusText}}</text>
+        <text wx:else class="rec-tag tag-none">未打卡</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 打卡规则说明 -->
+  <view class="card rule-card" bindtap="goRules">
+    <view class="rule-left">
+      <image class="rule-icon" src="/images/icons/document.png" />
+      <view class="rule-text">
+        <text class="rule-title">打卡规则说明</text>
+        <text class="rule-sub">需在公司 300 米范围内打卡，超时记为迟到/早退</text>
+      </view>
+    </view>
+    <image class="rule-arrow" src="/images/icons/arrow-right.png" />
+  </view>
+
+</view>

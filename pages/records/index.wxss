@@ -1,0 +1,204 @@
+.page {
+  min-height: 100vh;
+  padding: 24rpx 24rpx 48rpx;
+  background: var(--bg);
+}
+
+/* 顶部筛选卡片 */
+.filter-card {
+  background: var(--card);
+  border-radius: 20rpx;
+  padding: 24rpx 24rpx 8rpx;
+  box-shadow: 0 6rpx 24rpx rgba(43, 108, 246, 0.06);
+}
+.month-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.month-nav {
+  width: 64rpx;
+  height: 64rpx;
+  border-radius: 16rpx;
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.month-nav.disabled {
+  opacity: 0.35;
+}
+.nav-icon {
+  width: 32rpx;
+  height: 32rpx;
+}
+.month-pick {
+  display: flex;
+  align-items: center;
+}
+.month-cal {
+  width: 36rpx;
+  height: 36rpx;
+  margin-right: 12rpx;
+}
+.month-text {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* 状态筛选 chips */
+.filter-scroll {
+  margin-top: 24rpx;
+  white-space: nowrap;
+}
+.filter-chip {
+  display: inline-block;
+  padding: 12rpx 30rpx;
+  margin-right: 16rpx;
+  margin-bottom: 16rpx;
+  border-radius: 999rpx;
+  background: var(--bg);
+  color: var(--text-sub);
+  font-size: 26rpx;
+}
+.filter-chip.active {
+  background: var(--primary-grad);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* 月度概览 */
+.stat-card {
+  margin-top: 24rpx;
+  display: flex;
+  background: var(--card);
+  border-radius: 20rpx;
+  padding: 28rpx 12rpx;
+  box-shadow: 0 6rpx 24rpx rgba(43, 108, 246, 0.06);
+}
+.stat-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.stat-num {
+  font-size: 40rpx;
+  font-weight: 700;
+  line-height: 1.2;
+}
+.stat-lbl {
+  margin-top: 8rpx;
+  font-size: 24rpx;
+  color: var(--text-weak);
+}
+
+/* 状态提示 */
+.state-tip {
+  text-align: center;
+  color: var(--text-weak);
+  font-size: 26rpx;
+  padding: 80rpx 0;
+}
+
+/* 按日分组 */
+.day-group {
+  margin-top: 32rpx;
+}
+.day-head {
+  display: flex;
+  align-items: baseline;
+  padding: 0 8rpx 16rpx;
+}
+.day-date {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.day-week {
+  margin-left: 12rpx;
+  font-size: 24rpx;
+  color: var(--text-sub);
+}
+.day-count {
+  margin-left: auto;
+  font-size: 22rpx;
+  color: var(--text-weak);
+}
+.day-card {
+  background: var(--card);
+  border-radius: 20rpx;
+  padding: 8rpx 28rpx;
+  box-shadow: 0 6rpx 24rpx rgba(43, 108, 246, 0.06);
+}
+
+/* 单条记录 */
+.rec-item {
+  display: flex;
+  align-items: center;
+  padding: 24rpx 0;
+  border-bottom: 1rpx solid var(--line);
+}
+.rec-item:last-child {
+  border-bottom: none;
+}
+.rec-ico {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 16rpx;
+  background: var(--primary-light);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.rec-ico-img {
+  width: 40rpx;
+  height: 40rpx;
+}
+.rec-body {
+  flex: 1;
+  margin-left: 20rpx;
+  min-width: 0;
+}
+.rec-top {
+  display: flex;
+  align-items: center;
+}
+.rec-label {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--text-main);
+}
+.rec-top .tag {
+  margin-left: 16rpx;
+}
+.rec-sub {
+  display: block;
+  margin-top: 6rpx;
+  font-size: 24rpx;
+  color: var(--text-weak);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.rec-time {
+  margin-left: 16rpx;
+  font-size: 30rpx;
+  font-weight: 700;
+  color: var(--text-main);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.list-end {
+  text-align: center;
+  font-size: 22rpx;
+  color: var(--text-weak);
+  padding: 40rpx 0 16rpx;
+}
+
+.empty {
+  margin-top: 60rpx;
+}

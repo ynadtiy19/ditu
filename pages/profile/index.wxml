@@ -1,0 +1,172 @@
+<view class="page">
+
+  <!-- 头部资料卡 -->
+  <view class="profile-head">
+    <image class="head-bg" src="https://ministatic.aiaud.cn/miniapp_assets/xiaodxietong-333/sprite-12.png" mode="aspectFill"></image>
+    <view class="head-mask"></view>
+
+    <view class="head-top">
+      <view class="edit-btn" bindtap="openEdit">
+        <image src="/images/icons/edit.png"></image>
+        <text>编辑资料</text>
+      </view>
+    </view>
+
+    <view class="head-user">
+      <image class="avatar" src="{{avatar}}" mode="aspectFill"></image>
+      <view class="u-info">
+        <text class="u-name">{{name}}</text>
+        <view class="u-meta">
+          <text class="u-dept">{{dept || '未绑定部门'}}</text>
+          <text wx:if="{{position}}" class="u-pos">{{position}}</text>
+        </view>
+        <text class="u-company">{{company || '小D协同'}}</text>
+      </view>
+    </view>
+
+    <view class="head-stats">
+      <view class="hs-cell">
+        <text class="hs-num">{{stat.apply}}</text>
+        <text class="hs-label">我的申请</text>
+      </view>
+      <view class="hs-line"></view>
+      <view class="hs-cell">
+        <text class="hs-num">{{stat.pending}}</text>
+        <text class="hs-label">待审批</text>
+      </view>
+      <view class="hs-line"></view>
+      <view class="hs-cell">
+        <text class="hs-num">{{stat.unread}}</text>
+        <text class="hs-label">未读消息</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 广告 -->
+  <wxshot-ad type="banner"></wxshot-ad>
+
+  <!-- 我的班次 -->
+  <view class="card shift-card" bindtap="goRules">
+    <view class="sc-left">
+      <image class="sc-ic" src="/images/icons/shift.png"></image>
+      <view class="sc-text">
+        <text class="sc-title">我的班次</text>
+        <text class="sc-sub">{{shift}}</text>
+      </view>
+    </view>
+    <image class="sc-arrow" src="/images/icons/arrow-right.png"></image>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="card menu">
+    <view class="menu-item" bindtap="goApproval">
+      <view class="mi-left">
+        <image class="mi-ic" src="/images/icons/document.png"></image>
+        <text>我的申请</text>
+      </view>
+      <image class="mi-arrow" src="/images/icons/arrow-right.png"></image>
+    </view>
+    <view class="menu-item" bindtap="goRules">
+      <view class="mi-left">
+        <image class="mi-ic" src="/images/icons/check-circle.png"></image>
+        <text>考勤规则</text>
+      </view>
+      <image class="mi-arrow" src="/images/icons/arrow-right.png"></image>
+    </view>
+    <view class="menu-item" bindtap="goNotice">
+      <view class="mi-left">
+        <image class="mi-ic" src="/images/icons/bell.png"></image>
+        <text>消息通知</text>
+      </view>
+      <view class="mi-right">
+        <view wx:if="{{stat.unread > 0}}" class="badge">{{stat.unread}}</view>
+        <image class="mi-arrow" src="/images/icons/arrow-right.png"></image>
+      </view>
+    </view>
+    <view class="menu-item" bindtap="openFaq">
+      <view class="mi-left">
+        <image class="mi-ic" src="/images/icons/help.png"></image>
+        <text>常见问题</text>
+      </view>
+      <image class="mi-arrow" src="/images/icons/arrow-right.png"></image>
+    </view>
+  </view>
+
+  <!-- 设置与帮助 -->
+  <view class="card menu">
+    <view class="menu-item" bindtap="openEdit">
+      <view class="mi-left">
+        <image class="mi-ic" src="/images/icons/settings.png"></image>
+        <text>设置</text>
+      </view>
+      <image class="mi-arrow" src="/images/icons/arrow-right.png"></image>
+    </view>
+    <view class="menu-item" bindtap="contact">
+      <view class="mi-left">
+        <image class="mi-ic" src="/images/icons/phone.png"></image>
+        <text>帮助与反馈</text>
+      </view>
+      <image class="mi-arrow" src="/images/icons/arrow-right.png"></image>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-btn" bindtap="confirmLogout">
+    <image src="/images/icons/logout.png"></image>
+    <text>退出登录</text>
+  </view>
+
+  <view class="foot-tip">小D协同 · 高效考勤协同平台</view>
+
+  <!-- 编辑资料弹窗 -->
+  <view wx:if="{{showEdit}}" class="modal-mask">
+    <view class="modal-box" catchtap="noop">
+      <view class="modal-header">
+        <text class="modal-title">编辑资料</text>
+        <view class="modal-close" bindtap="closeEdit">×</view>
+      </view>
+      <view class="form">
+        <view class="field">
+          <text class="f-label">姓名</text>
+          <input class="f-input" value="{{form.name}}" data-k="name" bindinput="onInput" placeholder="请输入姓名" maxlength="20"></input>
+        </view>
+        <view class="field">
+          <text class="f-label">部门</text>
+          <input class="f-input" value="{{form.dept}}" data-k="dept" bindinput="onInput" placeholder="如：产品研发部" maxlength="30"></input>
+        </view>
+        <view class="field">
+          <text class="f-label">岗位</text>
+          <input class="f-input" value="{{form.position}}" data-k="position" bindinput="onInput" placeholder="如：前端工程师" maxlength="30"></input>
+        </view>
+        <view class="field">
+          <text class="f-label">班次</text>
+          <input class="f-input" value="{{form.shift}}" data-k="shift" bindinput="onInput" placeholder="如：标准班次 09:00-18:00" maxlength="40"></input>
+        </view>
+      </view>
+      <view class="modal-foot">
+        <view class="btn-primary {{saving ? 'is-disabled' : ''}}" bindtap="saveProfile">{{saving ? '保存中...' : '保存'}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 常见问题弹窗 -->
+  <view wx:if="{{showFaq}}" class="modal-mask">
+    <view class="modal-box modal-faq" catchtap="noop">
+      <view class="modal-header">
+        <text class="modal-title">常见问题</text>
+        <view class="modal-close" bindtap="closeFaq">×</view>
+      </view>
+      <scroll-view scroll-y class="faq-scroll">
+        <view wx:for="{{faqs}}" wx:key="id" class="faq-item">
+          <view class="faq-q">
+            <text class="faq-q-mark">Q</text>
+            <text class="faq-q-text">{{item.question}}</text>
+          </view>
+          <text class="faq-a">{{item.answer}}</text>
+        </view>
+        <view wx:if="{{!faqs.length}}" class="faq-empty">暂无常见问题</view>
+      </scroll-view>
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,7 @@
+.wxshot-ad-component {
+  padding: 10rpx;
+}
+
+.wxshot-ad-item {
+  bottom: 10rpx;
+}

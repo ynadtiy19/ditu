@@ -1,0 +1,51 @@
+<view class="page">
+
+  <!-- 规则抬头 -->
+  <view class="rules-head">
+    <image class="head-bg" src="https://ministatic.aiaud.cn/miniapp_assets/xiaodxietong-333/sprite-14.png" mode="aspectFill"></image>
+    <view class="head-mask"></view>
+    <view class="head-content">
+      <text class="head-title">考勤规则说明</text>
+      <text class="head-sub">适用范围：全体在职员工 · 弹性班次以部门设置为准</text>
+    </view>
+  </view>
+
+  <!-- 广告 -->
+  <wxshot-ad type="banner"></wxshot-ad>
+
+  <!-- 规则分组 -->
+  <view wx:for="{{groups}}" wx:key="key" class="card section">
+    <view class="section-head">
+      <view class="sh-ic {{item.cls}}">
+        <image src="{{item.icon}}"></image>
+      </view>
+      <text class="sh-name">{{item.name}}</text>
+    </view>
+    <view class="rule-list">
+      <view wx:for="{{item.items}}" wx:for-item="rule" wx:key="id" class="rule-item">
+        <view class="rule-title">
+          <view class="dot"></view>
+          <text>{{rule.title}}</text>
+        </view>
+        <text class="rule-content">{{rule.content}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{loaded && !groups.length}}" class="empty">
+    <image src="https://ministatic.aiaud.cn/miniapp_assets/xiaodxietong-333/sprite-13.png"></image>
+    <text>暂无规则说明</text>
+  </view>
+
+  <view class="footer-space"></view>
+
+  <!-- 确认已读 -->
+  <view class="action-bar">
+    <view class="btn-primary ack-btn {{acked ? 'acked' : ''}}" bindtap="confirmRead">
+      <image wx:if="{{acked}}" class="ack-ic" src="/images/icons/check-circle.png"></image>
+      <text>{{acked ? '已确认阅读' : '我已阅读并确认'}}</text>
+    </view>
+  </view>
+
+</view>

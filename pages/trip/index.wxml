@@ -1,0 +1,176 @@
+<view class="container">
+
+  <!-- 顶部品牌横幅 -->
+  <view class="hero">
+    <image class="hero-bg" src="https://ministatic.aiaud.cn/miniapp_assets/xiaodxietong-333/sprite-08.png" mode="aspectFill"></image>
+    <view class="hero-mask"></view>
+    <view class="hero-content">
+      <text class="hero-title">出差申请</text>
+      <text class="hero-sub">填写行程与事由，提交后进入审批流</text>
+    </view>
+  </view>
+
+  <!-- 出差地点与时间 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>行程信息</text>
+    </view>
+
+    <view class="form-row">
+      <text class="label">出差地点</text>
+      <view class="value value--input">
+        <input
+          class="dest-input"
+          placeholder="如：上海 · 客户现场"
+          placeholder-class="ph"
+          maxlength="40"
+          value="{{destination}}"
+          bindinput="onDestInput" />
+        <image class="loc-ic" src="/images/icons/location.png"></image>
+      </view>
+    </view>
+
+    <picker mode="date" value="{{startDate}}" bindchange="onStartDate">
+      <view class="form-row">
+        <text class="label">开始日期</text>
+        <view class="value">
+          <text>{{startDate}}</text>
+          <image class="arrow" src="/images/icons/arrow-right.png"></image>
+        </view>
+      </view>
+    </picker>
+    <picker mode="date" value="{{endDate}}" bindchange="onEndDate">
+      <view class="form-row">
+        <text class="label">结束日期</text>
+        <view class="value">
+          <text>{{endDate}}</text>
+          <image class="arrow" src="/images/icons/arrow-right.png"></image>
+        </view>
+      </view>
+    </picker>
+
+    <view class="duration">
+      <image class="ic" src="/images/icons/clock.png"></image>
+      <text class="duration-label">出差时长</text>
+      <text class="duration-val">{{durationText}}</text>
+    </view>
+  </view>
+
+  <!-- 交通方式 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>交通方式</text>
+    </view>
+    <view class="chip-grid">
+      <view
+        wx:for="{{vehicles}}"
+        wx:key="*this"
+        class="chip {{vehicleIndex === index ? 'chip--on' : ''}}"
+        data-index="{{index}}"
+        bindtap="selectVehicle">
+        <text>{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 出差事由 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>出差事由</text>
+    </view>
+    <textarea
+      class="reason"
+      placeholder="请说明出差目的、工作内容与预期成果"
+      placeholder-class="ph"
+      maxlength="300"
+      value="{{reason}}"
+      bindinput="onReasonInput"></textarea>
+    <view class="count">{{reason.length}}/300</view>
+  </view>
+
+  <!-- 同行人与关联项目 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>同行与项目</text>
+      <text class="optional">选填</text>
+    </view>
+    <view class="line-field">
+      <image class="lf-ic" src="/images/icons/user.png"></image>
+      <input
+        class="lf-input"
+        placeholder="同行人员（多人用顿号分隔）"
+        placeholder-class="ph"
+        maxlength="60"
+        value="{{companions}}"
+        bindinput="onCompanionsInput" />
+    </view>
+    <view class="split"></view>
+    <view class="line-field">
+      <image class="lf-ic" src="/images/icons/document.png"></image>
+      <input
+        class="lf-input"
+        placeholder="关联项目/客户"
+        placeholder-class="ph"
+        maxlength="60"
+        value="{{project}}"
+        bindinput="onProjectInput" />
+    </view>
+  </view>
+
+  <!-- 费用说明 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>费用说明</text>
+      <text class="optional">选填</text>
+    </view>
+    <textarea
+      class="reason reason--sm"
+      placeholder="预估差旅费用、报销方式等"
+      placeholder-class="ph"
+      maxlength="200"
+      value="{{costNote}}"
+      bindinput="onCostInput"></textarea>
+  </view>
+
+  <!-- 审批流程 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>审批流程</text>
+    </view>
+    <view class="flow">
+      <view class="flow-node">
+        <image class="flow-ic" src="/images/icons/user.png"></image>
+        <view class="flow-info">
+          <text class="flow-name">{{applicantName || '申请人'}}</text>
+          <text class="flow-role">{{applicantDept || '本人发起'}}</text>
+        </view>
+        <view class="tag tag--info">发起</view>
+      </view>
+      <view class="flow-line"></view>
+      <view class="flow-node">
+        <image class="flow-ic" src="/images/icons/check-circle.png"></image>
+        <view class="flow-info">
+          <text class="flow-name">{{approver}}</text>
+          <text class="flow-role">审批人</text>
+        </view>
+        <view class="tag tag--warning">待审批</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer-space"></view>
+
+  <!-- 底部提交 -->
+  <view class="submit-bar">
+    <button class="btn-primary submit-btn {{submitting ? 'is-disabled' : ''}}" bindtap="submit">
+      {{submitting ? '提交中...' : '提交申请'}}
+    </button>
+  </view>
+
+</view>

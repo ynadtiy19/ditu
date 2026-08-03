@@ -1,0 +1,144 @@
+<view class="container">
+
+  <!-- 顶部品牌横幅 -->
+  <view class="hero">
+    <image class="hero-bg" src="https://ministatic.aiaud.cn/miniapp_assets/xiaodxietong-333/sprite-07.png" mode="aspectFill"></image>
+    <view class="hero-mask"></view>
+    <view class="hero-content">
+      <text class="hero-title">加班报备</text>
+      <text class="hero-sub">如实填写加班时段，便于核算与调休</text>
+    </view>
+  </view>
+
+  <!-- 加班日期与时段 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>加班时段</text>
+    </view>
+
+    <picker mode="date" value="{{otDate}}" bindchange="onOtDate">
+      <view class="form-row">
+        <text class="label">加班日期</text>
+        <view class="value">
+          <text>{{otDate}}</text>
+          <image class="arrow" src="/images/icons/arrow-right.png"></image>
+        </view>
+      </view>
+    </picker>
+    <picker mode="time" value="{{startTime}}" bindchange="onStartTime">
+      <view class="form-row">
+        <text class="label">开始时间</text>
+        <view class="value">
+          <text>{{startTime}}</text>
+          <image class="arrow" src="/images/icons/arrow-right.png"></image>
+        </view>
+      </view>
+    </picker>
+    <picker mode="time" value="{{endTime}}" bindchange="onEndTime">
+      <view class="form-row">
+        <text class="label">结束时间</text>
+        <view class="value">
+          <text>{{endTime}}</text>
+          <image class="arrow" src="/images/icons/arrow-right.png"></image>
+        </view>
+      </view>
+    </picker>
+
+    <view class="duration">
+      <image class="ic" src="/images/icons/clock.png"></image>
+      <text class="duration-label">加班时长</text>
+      <text class="duration-val">{{durationText}}</text>
+    </view>
+  </view>
+
+  <!-- 补偿方式 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>补偿方式</text>
+    </view>
+    <view class="comp-grid">
+      <view
+        wx:for="{{compensations}}"
+        wx:key="*this"
+        class="comp-chip {{compIndex === index ? 'comp-chip--on' : ''}}"
+        data-index="{{index}}"
+        bindtap="selectComp">
+        <text>{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 加班原因 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>加班原因</text>
+    </view>
+    <textarea
+      class="reason"
+      placeholder="请说明加班事项、项目背景或紧急程度"
+      placeholder-class="ph"
+      maxlength="300"
+      value="{{reason}}"
+      bindinput="onReasonInput"></textarea>
+    <view class="count">{{reason.length}}/300</view>
+  </view>
+
+  <!-- 补充材料 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>补充材料</text>
+      <text class="optional">选填</text>
+    </view>
+    <view wx:if="{{proofPath}}" class="proof-wrap">
+      <image class="proof-img" src="{{proofPath}}" mode="aspectFill"></image>
+      <view class="proof-del" bindtap="removeProof">
+        <image src="/images/icons/close-circle.png"></image>
+      </view>
+    </view>
+    <view wx:else class="upload" bindtap="chooseProof">
+      <image class="upload-ic" src="/images/icons/upload.png"></image>
+      <text class="upload-text">上传工作截图/证明</text>
+    </view>
+  </view>
+
+  <!-- 审批流程 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>审批流程</text>
+    </view>
+    <view class="flow">
+      <view class="flow-node">
+        <image class="flow-ic" src="/images/icons/user.png"></image>
+        <view class="flow-info">
+          <text class="flow-name">{{applicantName || '申请人'}}</text>
+          <text class="flow-role">{{applicantDept || '本人发起'}}</text>
+        </view>
+        <view class="tag tag--info">发起</view>
+      </view>
+      <view class="flow-line"></view>
+      <view class="flow-node">
+        <image class="flow-ic" src="/images/icons/check-circle.png"></image>
+        <view class="flow-info">
+          <text class="flow-name">{{approver}}</text>
+          <text class="flow-role">审批人</text>
+        </view>
+        <view class="tag tag--warning">待审批</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer-space"></view>
+
+  <!-- 底部提交 -->
+  <view class="submit-bar">
+    <button class="btn-primary submit-btn {{submitting ? 'is-disabled' : ''}}" bindtap="submit">
+      {{submitting ? '提交中...' : '提交报备'}}
+    </button>
+  </view>
+
+</view>

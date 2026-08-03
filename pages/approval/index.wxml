@@ -1,0 +1,89 @@
+<view class="page">
+
+  <!-- 顶部分类切换 -->
+  <view class="tabs">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="tab {{tabIndex === index ? 'tab--on' : ''}}"
+      data-index="{{index}}"
+      bindtap="switchTab">
+      <text>{{item.name}}</text>
+      <view wx:if="{{tabIndex === index}}" class="tab-line"></view>
+    </view>
+  </view>
+
+  <!-- 搜索与类型筛选 -->
+  <view class="filter-bar">
+    <view class="search">
+      <image class="search-ic" src="/images/icons/search.png"></image>
+      <input
+        class="search-input"
+        placeholder="搜索申请标题"
+        placeholder-class="ph"
+        confirm-type="search"
+        value="{{keyword}}"
+        bindinput="onKeywordInput"
+        bindconfirm="onSearch" />
+      <image wx:if="{{keyword}}" class="search-clear" src="/images/icons/close-circle.png" bindtap="clearKeyword"></image>
+    </view>
+    <scroll-view class="type-scroll" scroll-x="true">
+      <view class="type-row">
+        <view
+          wx:for="{{typeFilters}}"
+          wx:key="key"
+          class="type-chip {{typeKey === item.key ? 'type-chip--on' : ''}}"
+          data-key="{{item.key}}"
+          bindtap="selectType">
+          <text>{{item.name}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 申请列表 -->
+  <view class="list">
+    <view
+      wx:for="{{list}}"
+      wx:key="id"
+      class="card app-card"
+      data-id="{{item.id}}"
+      bindtap="goDetail">
+      <view class="app-top">
+        <view class="app-type">
+          <image class="type-icon" src="{{item.typeIcon}}"></image>
+          <text class="type-name">{{item.typeName}}</text>
+        </view>
+        <view class="tag {{item.statusCls}}">{{item.statusName}}</view>
+      </view>
+      <view class="app-title">{{item.title}}</view>
+      <view class="app-meta">
+        <image class="meta-ic" src="/images/icons/user.png"></image>
+        <text class="meta-text">{{item.applicant}}</text>
+        <text wx:if="{{item.dept}}" class="meta-dot">·</text>
+        <text wx:if="{{item.dept}}" class="meta-text">{{item.dept}}</text>
+      </view>
+      <view wx:if="{{item.duration}}" class="app-meta">
+        <image class="meta-ic" src="/images/icons/clock.png"></image>
+        <text class="meta-text">{{item.duration}}</text>
+      </view>
+      <view class="app-foot">
+        <text class="app-time">{{item.timeText}}</text>
+        <view class="app-go">
+          <text>查看详情</text>
+          <image class="go-ic" src="/images/icons/arrow-right.png"></image>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view wx:if="{{loaded && list.length === 0}}" class="empty">
+      <image src="https://ministatic.aiaud.cn/miniapp_assets/xiaodxietong-333/sprite-10.png"></image>
+      <text>暂无审批记录</text>
+    </view>
+  </view>
+
+  <!-- 底部广告 -->
+  <wxshot-ad type="banner"></wxshot-ad>
+
+</view>

@@ -1,0 +1,81 @@
+.exit-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 80rpx 30rpx 40rpx;
+  box-sizing: border-box;
+}
+
+.exit-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 60rpx;
+}
+
+.exit-tip {
+  font-size: 32rpx;
+  color: #666;
+  margin-bottom: 40rpx;
+}
+
+.exit-btn {
+  width: 300rpx;
+}
+
+.link-section {
+  width: 100%;
+  margin-top: 20rpx;
+}
+
+.link-title {
+  font-size: 30rpx;
+  color: #333;
+  font-weight: 500;
+  text-align: center;
+  margin-bottom: 30rpx;
+  position: relative;
+}
+
+.link-title::before,
+.link-title::after {
+  content: '';
+  display: inline-block;
+  width: 80rpx;
+  height: 1rpx;
+  background: #ddd;
+  vertical-align: middle;
+  margin: 0 20rpx;
+}
+
+.link-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 24rpx 0;
+}
+
+.link-item {
+  width: 25%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.link-logo {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 20rpx;
+  background: #f5f5f5;
+}
+
+.link-name {
+  font-size: 24rpx;
+  color: #333;
+  margin-top: 12rpx;
+  max-width: 140rpx;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

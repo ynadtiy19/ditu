@@ -1,0 +1,13 @@
+{
+  "name": "weiyu-demo-tools",
+  "private": true,
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "node tools/db-push.js",
+    "db:push": "node tools/db-push.js",
+    "db:reset": "node tools/db-reset.js"
+  },
+  "dependencies": {
+    "pg": "^8.21.0"
+  }
+}

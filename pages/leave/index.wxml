@@ -1,0 +1,162 @@
+<view class="container">
+
+  <!-- 顶部品牌横幅 -->
+  <view class="hero">
+    <image class="hero-bg" src="https://ministatic.aiaud.cn/miniapp_assets/xiaodxietong-333/sprite-06.png" mode="aspectFill"></image>
+    <view class="hero-mask"></view>
+    <view class="hero-content">
+      <text class="hero-title">请假申请</text>
+      <text class="hero-sub">选择类型与时段，提交即进入审批流</text>
+    </view>
+  </view>
+
+  <!-- 请假类型选择 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>请假类型</text>
+    </view>
+    <view class="type-grid">
+      <view
+        wx:for="{{types}}"
+        wx:key="id"
+        class="type-chip {{typeIndex === index ? 'type-chip--on' : ''}}"
+        data-index="{{index}}"
+        bindtap="selectType">
+        <text class="type-name">{{item.name}}</text>
+        <text wx:if="{{item.need_proof}}" class="type-flag">需证明</text>
+      </view>
+    </view>
+    <view wx:if="{{curType && curType.remark}}" class="type-remark">
+      <image class="ic" src="/images/icons/document.png"></image>
+      <text>{{curType.remark}}</text>
+    </view>
+  </view>
+
+  <!-- 时间与时长 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>请假时间</text>
+    </view>
+
+    <picker mode="date" value="{{startDate}}" bindchange="onStartDate">
+      <view class="form-row">
+        <text class="label">开始日期</text>
+        <view class="value">
+          <text>{{startDate}}</text>
+          <image class="arrow" src="/images/icons/arrow-right.png"></image>
+        </view>
+      </view>
+    </picker>
+    <picker mode="time" value="{{startTime}}" bindchange="onStartTime">
+      <view class="form-row">
+        <text class="label">开始时间</text>
+        <view class="value">
+          <text>{{startTime}}</text>
+          <image class="arrow" src="/images/icons/arrow-right.png"></image>
+        </view>
+      </view>
+    </picker>
+
+    <view class="split"></view>
+
+    <picker mode="date" value="{{endDate}}" bindchange="onEndDate">
+      <view class="form-row">
+        <text class="label">结束日期</text>
+        <view class="value">
+          <text>{{endDate}}</text>
+          <image class="arrow" src="/images/icons/arrow-right.png"></image>
+        </view>
+      </view>
+    </picker>
+    <picker mode="time" value="{{endTime}}" bindchange="onEndTime">
+      <view class="form-row">
+        <text class="label">结束时间</text>
+        <view class="value">
+          <text>{{endTime}}</text>
+          <image class="arrow" src="/images/icons/arrow-right.png"></image>
+        </view>
+      </view>
+    </picker>
+
+    <view class="duration">
+      <image class="ic" src="/images/icons/clock.png"></image>
+      <text class="duration-label">请假时长</text>
+      <text class="duration-val">{{durationText}}</text>
+    </view>
+  </view>
+
+  <!-- 事由 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>请假事由</text>
+    </view>
+    <textarea
+      class="reason"
+      placeholder="请填写请假原因，便于审批人快速了解情况"
+      placeholder-class="ph"
+      maxlength="300"
+      value="{{reason}}"
+      bindinput="onReasonInput"></textarea>
+    <view class="count">{{reason.length}}/300</view>
+  </view>
+
+  <!-- 证明材料 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>证明材料</text>
+      <text wx:if="{{curType && curType.need_proof}}" class="must">必填</text>
+      <text wx:else class="optional">选填</text>
+    </view>
+    <view wx:if="{{proofPath}}" class="proof-wrap">
+      <image class="proof-img" src="{{proofPath}}" mode="aspectFill"></image>
+      <view class="proof-del" bindtap="removeProof">
+        <image src="/images/icons/close-circle.png"></image>
+      </view>
+    </view>
+    <view wx:else class="upload" bindtap="chooseProof">
+      <image class="upload-ic" src="/images/icons/upload.png"></image>
+      <text class="upload-text">上传证明材料</text>
+    </view>
+  </view>
+
+  <!-- 审批人信息 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>审批流程</text>
+    </view>
+    <view class="flow">
+      <view class="flow-node">
+        <image class="flow-ic" src="/images/icons/user.png"></image>
+        <view class="flow-info">
+          <text class="flow-name">{{applicantName || '申请人'}}</text>
+          <text class="flow-role">{{applicantDept || '本人发起'}}</text>
+        </view>
+        <view class="tag tag--info">发起</view>
+      </view>
+      <view class="flow-line"></view>
+      <view class="flow-node">
+        <image class="flow-ic" src="/images/icons/check-circle.png"></image>
+        <view class="flow-info">
+          <text class="flow-name">{{approver}}</text>
+          <text class="flow-role">审批人</text>
+        </view>
+        <view class="tag tag--warning">待审批</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer-space"></view>
+
+  <!-- 底部提交 -->
+  <view class="submit-bar">
+    <button class="btn-primary submit-btn {{submitting ? 'is-disabled' : ''}}" bindtap="submit">
+      {{submitting ? '提交中...' : '提交申请'}}
+    </button>
+  </view>
+
+</view>

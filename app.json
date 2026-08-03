@@ -1,0 +1,71 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/clock/index",
+    "pages/field/index",
+    "pages/records/index",
+    "pages/leave/index",
+    "pages/overtime/index",
+    "pages/trip/index",
+    "pages/makeup/index",
+    "pages/approval/index",
+    "pages/approval-detail/index",
+    "pages/stats/index",
+    "pages/report/index",
+    "pages/profile/index",
+    "pages/notice/index",
+    "pages/rules/index",
+    "pages/exit/index"
+  ],
+  "window": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "小D协同",
+    "navigationBarBackgroundColor": "#ffffff",
+    "backgroundColor": "#f2f5fb",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#9aa5b8",
+    "selectedColor": "#2b6cf6",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "工作台",
+        "iconPath": "images/tabbar/workbench.png",
+        "selectedIconPath": "images/tabbar/workbench-active.png"
+      },
+      {
+        "pagePath": "pages/approval/index",
+        "text": "审批",
+        "iconPath": "images/tabbar/approval.png",
+        "selectedIconPath": "images/tabbar/approval-active.png"
+      },
+      {
+        "pagePath": "pages/stats/index",
+        "text": "统计",
+        "iconPath": "images/tabbar/stats.png",
+        "selectedIconPath": "images/tabbar/stats-active.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "images/tabbar/profile.png",
+        "selectedIconPath": "images/tabbar/profile-active.png"
+      }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": {
+      "desc": "用于打卡和外勤签到时记录你的位置信息"
+    }
+  },
+  "requiredPrivateInfos": [
+    "getLocation"
+  ],
+  "style": "v2",
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

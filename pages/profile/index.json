@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "我的",
+  "usingComponents": {
+    "wxshot-ad": "/miniprogram_npm/@wxshot/components/wxshot-ad/index"
+  }
+}

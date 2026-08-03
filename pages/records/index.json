@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "考勤记录",
+  "usingComponents": {
+    "wxshot-ad": "/miniprogram_npm/@wxshot/components/wxshot-ad/index"
+  }
+}

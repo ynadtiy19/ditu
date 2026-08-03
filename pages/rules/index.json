@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "考勤规则说明",
+  "usingComponents": {
+    "wxshot-ad": "/miniprogram_npm/@wxshot/components/wxshot-ad/index"
+  }
+}

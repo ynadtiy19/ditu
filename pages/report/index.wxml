@@ -1,0 +1,128 @@
+<view class="page">
+
+  <!-- 顶部月份与范围 -->
+  <view class="topbar">
+    <view class="month-switch">
+      <view class="m-btn" bindtap="prevMonth">
+        <image src="/images/icons/arrow-left.png"></image>
+      </view>
+      <text class="m-label">{{monthLabel}}</text>
+      <view class="m-btn {{canNext ? '' : 'm-btn--off'}}" bindtap="nextMonth">
+        <image src="/images/icons/arrow-right.png"></image>
+      </view>
+    </view>
+    <picker class="scope-picker" mode="selector" range="{{scopes}}" value="{{scopeIndex}}" bindchange="onScopeChange">
+      <view class="scope-box">
+        <text>{{scopes[scopeIndex]}}</text>
+        <image class="scope-ic" src="/images/icons/arrow-right.png"></image>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 报表抬头 -->
+  <view class="report-head">
+    <image class="head-bg" src="https://ministatic.aiaud.cn/miniapp_assets/xiaodxietong-333/sprite-11.png" mode="aspectFill"></image>
+    <view class="head-mask"></view>
+    <view class="head-content">
+      <text class="head-title">{{monthLabel}} 考勤汇总报表</text>
+      <text class="head-sub">{{userName || '本人'}}{{userDept ? ' · ' + userDept : ''}}</text>
+      <view class="head-rate">
+        <text class="rate-num">{{summary.attendRate}}</text>
+        <text class="rate-label">出勤率</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 出勤汇总表 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>出勤汇总</text>
+    </view>
+    <view class="table">
+      <view class="t-row">
+        <text class="t-label">应出勤</text>
+        <text class="t-value">{{summary.shouldDays}} 天</text>
+      </view>
+      <view class="t-row">
+        <text class="t-label">实际出勤</text>
+        <text class="t-value">{{summary.attendDays}} 天</text>
+      </view>
+      <view class="t-row">
+        <text class="t-label">出勤率</text>
+        <text class="t-value text-primary">{{summary.attendRate}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 异常统计 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>异常统计</text>
+    </view>
+    <view class="stat-grid">
+      <view class="stat-cell">
+        <text class="stat-num text-warning">{{summary.late}}</text>
+        <text class="stat-name">迟到</text>
+      </view>
+      <view class="stat-cell">
+        <text class="stat-num text-warning">{{summary.early}}</text>
+        <text class="stat-name">早退</text>
+      </view>
+      <view class="stat-cell">
+        <text class="stat-num text-danger">{{summary.missing}}</text>
+        <text class="stat-name">缺卡</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 请假加班汇总 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>请假 / 加班 / 外勤</text>
+    </view>
+    <view class="table">
+      <view class="t-row">
+        <view class="t-label-ic">
+          <image src="/images/icons/leave.png"></image>
+          <text class="t-label">请假申请</text>
+        </view>
+        <text class="t-value">{{summary.leaveCount}} 次</text>
+      </view>
+      <view class="t-row">
+        <view class="t-label-ic">
+          <image src="/images/icons/overtime.png"></image>
+          <text class="t-label">加班报备</text>
+        </view>
+        <text class="t-value">{{summary.overtimeCount}} 次</text>
+      </view>
+      <view class="t-row">
+        <view class="t-label-ic">
+          <image src="/images/icons/location.png"></image>
+          <text class="t-label">外勤签到</text>
+        </view>
+        <text class="t-value">{{summary.fieldCount}} 次</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer-space"></view>
+
+  <!-- 底部操作 -->
+  <view class="action-bar">
+    <view class="act-btn act-second" bindtap="download">
+      <image src="/images/icons/download.png"></image>
+      <text>下载</text>
+    </view>
+    <button class="act-btn act-second act-share" open-type="share">
+      <image src="/images/icons/share.png"></image>
+      <text>分享</text>
+    </button>
+    <view class="act-btn act-primary {{sending ? 'is-disabled' : ''}}" bindtap="sendToManager">
+      <text>{{sending ? '发送中...' : '发送管理层'}}</text>
+    </view>
+  </view>
+
+</view>

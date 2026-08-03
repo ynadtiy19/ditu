@@ -1,0 +1,64 @@
+<view class="page">
+
+  <!-- 分类切换 -->
+  <view class="tabbar">
+    <view
+      wx:for="{{tabs}}"
+      wx:key="key"
+      class="tab {{tabKey === item.key ? 'tab--on' : ''}}"
+      data-key="{{item.key}}"
+      bindtap="switchTab"
+    >
+      <text>{{item.name}}</text>
+    </view>
+  </view>
+
+  <!-- 已读管理 -->
+  <view class="manage">
+    <text class="manage-tip">{{unreadCount > 0 ? unreadCount + ' 条未读消息' : '暂无未读消息'}}</text>
+    <view class="read-all {{unreadCount > 0 ? '' : 'is-disabled'}}" bindtap="markAllRead">
+      <image src="/images/icons/check-circle.png"></image>
+      <text>全部已读</text>
+    </view>
+  </view>
+
+  <!-- 消息列表 -->
+  <view wx:if="{{list.length}}" class="list">
+    <view
+      wx:for="{{list}}"
+      wx:key="id"
+      class="msg {{item.isRead ? 'is-read' : ''}}"
+      data-id="{{item.id}}"
+      bindtap="onItemTap"
+    >
+      <view class="msg-ic {{item.iconCls}}">
+        <image src="{{item.icon}}"></image>
+        <view wx:if="{{!item.isRead}}" class="dot"></view>
+      </view>
+      <view class="msg-body">
+        <view class="msg-top">
+          <text class="msg-title">{{item.title}}</text>
+          <text class="msg-cat">{{item.catLabel}}</text>
+        </view>
+        <text wx:if="{{item.content}}" class="msg-content">{{item.content}}</text>
+        <view class="msg-foot">
+          <text class="msg-time">{{item.timeText}}</text>
+          <view wx:if="{{item.link}}" class="msg-go">
+            <text>查看详情</text>
+            <image src="/images/icons/arrow-right.png"></image>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:elif="{{loaded}}" class="empty">
+    <image src="https://ministatic.aiaud.cn/miniapp_assets/xiaodxietong-333/sprite-13.png"></image>
+    <text>暂无消息通知</text>
+  </view>
+
+  <!-- 广告 -->
+  <wxshot-ad wx:if="{{loaded}}" type="banner"></wxshot-ad>
+
+</view>

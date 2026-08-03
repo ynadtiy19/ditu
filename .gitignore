@@ -1,0 +1,17 @@
+/design
+/md
+*.md
+/node_modules
+node_modules/
+.env.local
+/tools
+/supabase
+supabase-localhost.txt
+_autotest.js
+.mcp.json
+/skills
+.agent-driver.sh
+.agent-run.log
+.agent-task.md
+.claude
+.claude

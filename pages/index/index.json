@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "工作台",
+  "usingComponents": {
+    "applink": "/miniprogram_npm/@wxshot/components/applink/index",
+    "wxshot-ad": "/miniprogram_npm/@wxshot/components/wxshot-ad/index"
+  }
+}

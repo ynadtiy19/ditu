@@ -1,0 +1,126 @@
+<view class="container">
+
+  <!-- 顶部品牌横幅 -->
+  <view class="hero">
+    <image class="hero-bg" src="https://ministatic.aiaud.cn/miniapp_assets/xiaodxietong-333/sprite-09.png" mode="aspectFill"></image>
+    <view class="hero-mask"></view>
+    <view class="hero-content">
+      <text class="hero-title">补卡申请</text>
+      <text class="hero-sub">漏打卡及时补录，经审批后不计异常</text>
+    </view>
+  </view>
+
+  <!-- 补卡日期与类型 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>补卡信息</text>
+    </view>
+
+    <picker mode="date" value="{{makeupDate}}" bindchange="onMakeupDate">
+      <view class="form-row">
+        <text class="label">补卡日期</text>
+        <view class="value">
+          <text>{{makeupDate}}</text>
+          <image class="arrow" src="/images/icons/arrow-right.png"></image>
+        </view>
+      </view>
+    </picker>
+
+    <view class="field-label">补卡类型</view>
+    <view class="type-grid">
+      <view
+        wx:for="{{types}}"
+        wx:key="key"
+        class="type-chip {{typeIndex === index ? 'type-chip--on' : ''}}"
+        data-index="{{index}}"
+        bindtap="selectType">
+        <text>{{item.name}}</text>
+      </view>
+    </view>
+
+    <view class="split"></view>
+
+    <picker mode="time" value="{{makeupTime}}" bindchange="onMakeupTime">
+      <view class="form-row">
+        <text class="label">补卡时间</text>
+        <view class="value">
+          <text>{{makeupTime}}</text>
+          <image class="arrow" src="/images/icons/arrow-right.png"></image>
+        </view>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 补卡原因 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>原因说明</text>
+    </view>
+    <textarea
+      class="reason"
+      placeholder="请说明漏打卡的具体原因，如设备故障、外出未签等"
+      placeholder-class="ph"
+      maxlength="300"
+      value="{{reason}}"
+      bindinput="onReasonInput"></textarea>
+    <view class="count">{{reason.length}}/300</view>
+  </view>
+
+  <!-- 证明材料 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>证明材料</text>
+      <text class="optional">选填</text>
+    </view>
+    <view wx:if="{{proofPath}}" class="proof-wrap">
+      <image class="proof-img" src="{{proofPath}}" mode="aspectFill"></image>
+      <view class="proof-del" bindtap="removeProof">
+        <image src="/images/icons/close-circle.png"></image>
+      </view>
+    </view>
+    <view wx:else class="upload" bindtap="chooseProof">
+      <image class="upload-ic" src="/images/icons/upload.png"></image>
+      <text class="upload-text">上传相关证明</text>
+    </view>
+  </view>
+
+  <!-- 审批流程 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>审批流程</text>
+    </view>
+    <view class="flow">
+      <view class="flow-node">
+        <image class="flow-ic" src="/images/icons/user.png"></image>
+        <view class="flow-info">
+          <text class="flow-name">{{applicantName || '申请人'}}</text>
+          <text class="flow-role">{{applicantDept || '本人发起'}}</text>
+        </view>
+        <view class="tag tag--info">发起</view>
+      </view>
+      <view class="flow-line"></view>
+      <view class="flow-node">
+        <image class="flow-ic" src="/images/icons/check-circle.png"></image>
+        <view class="flow-info">
+          <text class="flow-name">{{approver}}</text>
+          <text class="flow-role">审批人</text>
+        </view>
+        <view class="tag tag--warning">待审批</view>
+      </view>
+    </view>
+  </view>
+
+  <view class="footer-space"></view>
+
+  <!-- 底部提交 -->
+  <view class="submit-bar">
+    <button class="btn-primary submit-btn {{submitting ? 'is-disabled' : ''}}" bindtap="submit">
+      {{submitting ? '提交中...' : '提交申请'}}
+    </button>
+  </view>
+
+</view>

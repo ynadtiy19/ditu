@@ -1,0 +1,5 @@
+<view class="wxshot-ad-component">
+  <ad wx:if="{{type === 'banner' && ads.banner}}" class="wxshot-ad-item" unit-id="{{ads.banner}}"></ad>
+  <ad wx:if="{{type === 'video' && ads.video}}" class="wxshot-ad-item" ad-type="video" unit-id="{{ads.video}}"></ad>
+  <ad-custom wx:if="{{type === 'custom' && ads.custom}}" class="wxshot-ad-item" unit-id="{{ads.custom}}"></ad-custom>
+</view>

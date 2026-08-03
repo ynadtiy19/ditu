@@ -1,0 +1,11 @@
+<view class="wxshot-link-component"> 
+ <view wx:if="{{top.appId}}" class="wxshot-applink-top" bindtap="gotopLink">
+    <view><image src="{{top.appLogo}}" class="wxshot-applink-icon" /> </view>
+    <view ><text class="wxshot-applink-top-linkname">{{top.linkName}}</text> 
+    <text class="wxshot-applink-top-text">{{top.appDsc}}</text> </view>
+ </view>
+  <view id="{{bindex}}" bindtap="goLink" wx:for="{{link}}" wx:for-index="bindex" wx:key="index" class="wxshot-applink-list">  
+    <image src="{{item.appLogo}}" class="wxshot-applink-icon" />  
+    <text class="wxshot-applink-text">{{item.linkName}}</text>  
+  </view>  
+</view>

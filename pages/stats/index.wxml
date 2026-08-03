@@ -1,0 +1,102 @@
+<view class="page">
+
+  <!-- 顶部月份切换与筛选 -->
+  <view class="topbar">
+    <view class="month-switch">
+      <view class="m-btn" bindtap="prevMonth">
+        <image src="/images/icons/arrow-left.png"></image>
+      </view>
+      <text class="m-label">{{monthLabel}}</text>
+      <view class="m-btn {{canNext ? '' : 'm-btn--off'}}" bindtap="nextMonth">
+        <image src="/images/icons/arrow-right.png"></image>
+      </view>
+    </view>
+    <picker class="dept-picker" mode="selector" range="{{depts}}" value="{{deptIndex}}" bindchange="onDeptChange">
+      <view class="dept-box">
+        <image class="dept-ic" src="/images/icons/filter.png"></image>
+        <text>{{depts[deptIndex]}}</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 数据概览卡 -->
+  <view class="overview">
+    <view class="ov-card ov-attend">
+      <text class="ov-num">{{overview.attend}}</text>
+      <text class="ov-label">出勤打卡</text>
+    </view>
+    <view class="ov-card">
+      <text class="ov-num text-warning">{{overview.late}}</text>
+      <text class="ov-label">迟到</text>
+    </view>
+    <view class="ov-card">
+      <text class="ov-num text-warning">{{overview.early}}</text>
+      <text class="ov-label">早退</text>
+    </view>
+    <view class="ov-card">
+      <text class="ov-num text-danger">{{overview.missing}}</text>
+      <text class="ov-label">缺卡</text>
+    </view>
+    <view class="ov-card">
+      <text class="ov-num text-primary">{{overview.leave}}</text>
+      <text class="ov-label">请假</text>
+    </view>
+    <view class="ov-card">
+      <text class="ov-num text-primary">{{overview.overtime}}</text>
+      <text class="ov-label">加班</text>
+    </view>
+  </view>
+
+  <!-- 趋势图 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>近6个月异常趋势</text>
+    </view>
+    <view class="chart">
+      <view wx:for="{{trend}}" wx:key="label" class="chart-col">
+        <view class="chart-bar-wrap">
+          <text class="chart-val">{{item.count}}</text>
+          <view class="chart-bar" style="height: {{item.heightPct}}%;"></view>
+        </view>
+        <text class="chart-label">{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 异常明细 -->
+  <view class="card section">
+    <view class="section-title">
+      <view class="bar"></view>
+      <text>异常明细</text>
+      <text class="count-badge">{{abnormals.length}}</text>
+    </view>
+    <view wx:if="{{abnormals.length > 0}}">
+      <view wx:for="{{abnormals}}" wx:key="key" class="ab-row">
+        <view class="ab-left">
+          <image class="ab-ic" src="/images/icons/warning.png"></image>
+          <view class="ab-info">
+            <text class="ab-date">{{item.date}}</text>
+            <text class="ab-type">{{item.typeName}}</text>
+          </view>
+        </view>
+        <view class="tag {{item.statusCls}}">{{item.statusName}}</view>
+      </view>
+    </view>
+    <view wx:elif="{{loaded}}" class="ab-empty">
+      <image src="/images/icons/check-circle.png"></image>
+      <text>本月暂无考勤异常，继续保持</text>
+    </view>
+  </view>
+
+  <!-- 报表导出入口 -->
+  <view class="export-bar" bindtap="goReport">
+    <image class="export-ic" src="/images/icons/download.png"></image>
+    <text class="export-text">查看月度报表</text>
+    <image class="export-arrow" src="/images/icons/arrow-right.png"></image>
+  </view>
+
+  <!-- 底部广告 -->
+  <wxshot-ad type="banner"></wxshot-ad>
+
+</view>

@@ -1,0 +1,126 @@
+/* ============================================================
+   小D协同 — 全局样式
+   视觉风格：企业效率风 + 蓝白主色 + 干净稳重
+   主色 #2b6cf6  辅色浅蓝 #eaf1ff  背景 #f2f5fb
+   ============================================================ */
+
+page {
+  /* 主色调 */
+  --primary: #2b6cf6;
+  --primary-dark: #1f55d6;
+  --primary-light: #eaf1ff;
+  --primary-grad: linear-gradient(135deg, #3b78ff 0%, #2b6cf6 100%);
+
+  /* 中性色 */
+  --bg: #f2f5fb;
+  --card: #ffffff;
+  --text-main: #1c2533;
+  --text-sub: #5b6577;
+  --text-weak: #9aa5b8;
+  --line: #eef1f6;
+
+  /* 状态色 */
+  --success: #18b566;
+  --warning: #ff8f1f;
+  --danger: #f5483b;
+
+  background-color: var(--bg);
+  color: var(--text-main);
+  font-size: 28rpx;
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", Helvetica, sans-serif;
+  line-height: 1.5;
+}
+
+view, text, button, input, textarea, scroll-view, navigator {
+  box-sizing: border-box;
+}
+
+button {
+  padding: 0rpx;
+  margin: 0;
+  font-size: 28rpx;
+  line-height: 1.5;
+  background: transparent;
+}
+button::after {
+  border: none;
+}
+
+/* 通用容器 */
+.container {
+  min-height: 100vh;
+  padding: 24rpx;
+  background-color: var(--bg);
+}
+
+/* 通用卡片 */
+.card {
+  background: var(--card);
+  border-radius: 20rpx;
+  padding: 28rpx;
+  box-shadow: 0 6rpx 24rpx rgba(43, 108, 246, 0.06);
+}
+
+/* 主按钮 */
+.btn-primary {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 88rpx;
+  border-radius: 16rpx;
+  background: var(--primary-grad);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+.btn-primary--plain {
+  background: var(--primary-light);
+  color: var(--primary);
+}
+
+/* 文字工具类 */
+.text-primary { color: var(--primary); }
+.text-sub { color: var(--text-sub); }
+.text-weak { color: var(--text-weak); }
+.text-success { color: var(--success); }
+.text-warning { color: var(--warning); }
+.text-danger { color: var(--danger); }
+
+.title-lg { font-size: 40rpx; font-weight: 700; }
+.title-md { font-size: 32rpx; font-weight: 600; }
+
+/* 状态标签 */
+.tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 4rpx 16rpx;
+  border-radius: 999rpx;
+  font-size: 22rpx;
+}
+.tag--info { background: var(--primary-light); color: var(--primary); }
+.tag--success { background: rgba(24, 181, 102, 0.12); color: var(--success); }
+.tag--warning { background: rgba(255, 143, 31, 0.12); color: var(--warning); }
+.tag--danger { background: rgba(245, 72, 59, 0.12); color: var(--danger); }
+
+/* 分割线 */
+.divider {
+  height: 1rpx;
+  background: var(--line);
+  margin: 24rpx 0;
+}
+
+/* 空状态 */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 120rpx 0;
+  color: var(--text-weak);
+  font-size: 26rpx;
+}
+.empty image {
+  width: 240rpx;
+  height: 240rpx;
+  margin-bottom: 24rpx;
+}

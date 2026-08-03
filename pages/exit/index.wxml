@@ -1,0 +1,23 @@
+<view class="exit-page">
+  <view class="exit-main">
+    <view class="exit-tip">服务暂时不可用，请稍后再试</view>
+    <button bindtap="exit" class="exit-btn">退出</button>
+  </view>
+
+  <view wx:if="{{linkList.length}}" class="link-section">
+    <view class="link-title">友情链接</view>
+    <view class="link-list">
+      <view
+        wx:for="{{linkList}}"
+        wx:key="appId"
+        class="link-item"
+        bindtap="onTapLink"
+        data-app-id="{{item.appId}}"
+        data-link-page="{{item.linkPage}}"
+      >
+        <image class="link-logo" src="{{item.appLogo}}" mode="aspectFill"></image>
+        <text class="link-name">{{item.linkName}}</text>
+      </view>
+    </view>
+  </view>
+</view>

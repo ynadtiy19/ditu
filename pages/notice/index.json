@@ -1,0 +1,6 @@
+{
+  "navigationBarTitleText": "消息通知",
+  "usingComponents": {
+    "wxshot-ad": "/miniprogram_npm/@wxshot/components/wxshot-ad/index"
+  }
+}

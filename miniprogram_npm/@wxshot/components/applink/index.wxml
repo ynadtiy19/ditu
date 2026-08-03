@@ -1,0 +1,55 @@
+<view class="applink-wrap">
+  <scroll-view scroll-x class="applink-scroll" enhanced="{{true}}" show-scrollbar="{{false}}">
+    <view class="applink-list">
+
+      <!-- 联系作者（固定第一个） -->
+      <view class="applink-item" bindtap="onTapKf">
+        <view class="applink-logo applink-logo--special">
+          <image class="applink-logo-img" src="../icons/zuozhe.png" mode="aspectFill"></image>
+        </view>
+        <text class="applink-title">联系作者</text>
+      </view>
+
+      <!-- 动态应用列表 -->
+      <view
+        wx:for="{{link}}"
+        wx:key="appId"
+        class="applink-item"
+        bindtap="onTapApp"
+        data-app-id="{{item.appId}}"
+        data-link-page="{{item.linkPage}}"
+      >
+        <view class="applink-logo">
+          <image class="applink-logo-img" src="{{item.appLogo}}" mode="aspectFill"></image>
+        </view>
+        <text class="applink-title">{{item.linkName}}</text>
+      </view>
+
+      <!-- 分享朋友（固定最后一个） -->
+      <view class="applink-item">
+        <button class="applink-share-btn" open-type="share" hover-class="none">
+          <view class="applink-logo applink-logo--special">
+            <image class="applink-logo-img" src="../icons/share.png" mode="aspectFill"></image>
+          </view>
+          <text class="applink-title">分享朋友</text>
+        </button>
+      </view>
+
+    </view>
+  </scroll-view>
+</view>
+
+
+<view wx:if="{{showKfModal}}" class="kf-mask" bindtap="onMaskTap">
+  <view class="kf-modal" catchtap="{{''}}">
+    <view class="kf-modal-title">联系作者</view>
+    <view class="kf-modal-tip">微信号</view>
+    <view class="kf-wxid">{{kfWx}}</view>
+    <view class="kf-btns">
+      <view class="kf-btn kf-btn--copy" bindtap="onCopyKf">
+        {{copyTip ? '已复制 ✓' : '复制微信号'}}
+      </view>
+      <view class="kf-btn kf-btn--cancel" bindtap="onCloseKf">关闭</view>
+    </view>
+  </view>
+</view>
